@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mi Portfolio de Diseños</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="brand">
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+        <img src="imagenes/logo2.png" alt="Mi logo" style="width:100px;height:100px;border-radius:10px;object-fit:cover"/>
+            <div>
+                <div class="sitename">Creative Site</div>
+                <div class="tag">¡Da a conocer tu creatividad!</div>
+            </div>
+        </div>
+
+
+    <div class="header-center">
+      <div class="search-wrap" role="search" aria-label="Buscar diseños">
+        <div class="search" title="Buscar por nombre o etiqueta">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" style="opacity:.8"><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="11" r="6" stroke="currentColor" stroke-width="1.6"/></svg>
+          <input id="search" type="search" placeholder="Buscar diseños, etiquetas, autor..." />
+        </div>
+
+        <!-- Upload quick button -->
+        <label class="upload-label btn" title="Subir nuevo diseño">
+          <input id="fileInput" type="file" accept="image/*" />
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 3v12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 7l4-4 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M21 21H3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Subir
+        </label>
+
+      </div>
+    </div>
+
+    <div class="actions" aria-hidden="false">
+      <button class="btn">Iniciar sesión</button>
+      <button class="btn primary">Registro</button>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-info">
+        <h1 id="hero-title">Bienvenido a tu espacio creativo</h1>
+        <p>Sube, organiza y muestra tus diseños: logos, ilustraciones, animaciones y más. Usa la búsqueda para encontrar rápido.</p>
+        <div style="margin-top:10px; display:flex; gap:8px" class="hero-cta">
+          <button onclick="focusSearch()" class="btn">Buscar diseño</button>
+          <label class="upload-label btn primary">
+            <input id="fileInput2" type="file" accept="image/*" />
+            Subir diseño
+          </label>
+        </div>
+      </div>
+      <div style="flex:0 0 220px; text-align:right">
+        <div style="font-size:13px; color:var(--muted)">Tips:</div>
+        <ul style="color:var(--muted); font-size:13px; margin-top:8px; list-style:disc; padding-left:18px">
+          <li>Usa etiquetas separadas por comas (ej: logo, color, vintage)</li>
+          <li>Formatos recomendados: PNG, JPG, SVG (si es vector puedes anexar)</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- filtros (ejemplo) -->
+    <div class="filters" id="filters">
+      <div class="chip" data-filter="all">Todos</div>
+      <div class="chip" data-filter="logos">Logos</div>
+      <div class="chip" data-filter="ilustracion">Ilustración</div>
+      <div class="chip" data-filter="animacion">Animación</div>
+      <div class="chip" data-filter="edicion">Edición</div>
+    </div>
+
+    <!-- Galería -->
+    <section>
+      <div id="gallery" class="grid" aria-live="polite">
+        <!-- Tarjetas agregadas dinámicamente -->
+      </div>
+
+      <div id="emptyState" class="empty" style="display:none; margin-top:14px">
+        <div>
+          <strong>No hay diseños aún</strong>
+          <p style="margin-top:8px; color:var(--muted)">Sube una imagen usando el botón "Subir" o prueba las chips de filtro y búsqueda.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL PREVIEW -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card">
+      <div id="modalContent"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px">
+        <div id="modalMeta" style="color:var(--muted); font-size:13px"></div>
+        <button class="modal-close" onclick="closeModal()">Cerrar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <strong>DigiTaller</strong>
+        <div style="margin-top:6px;color:var(--muted); font-size:13px">Tu portafolio de diseños — muestra tu trabajo y atrae clientes.</div>
+      </div>
+
+      <div class="contact">
+        <div style="font-weight:700">Contáctanos</div>
+        <small>hola@digitaller.co • +57 300 0000000</small>
+      </div>
+
+      <div class="socials">
+        <small style="color:var(--muted)">Asesores: info@digitaller.co</small>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== JavaScript (funcionalidad dinamica) ===== -->
+  <script>
+    // Datos iniciales de ejemplo
+    const diseños = [
+      { id:cryptoRandomId(), title:"Logo - Aurora", tags:["logos","vector"], src:"https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=abcd" },
+      { id:cryptoRandomId(), title:"Ilustración - Ciudad", tags:["ilustracion","color"], src:"https://images.unsplash.com/photo-1469474968028-56623f02e42e?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=efgh" },
+      { id:cryptoRandomId(), title:"Edición - Poster", tags:["edicion","poster"], src:"https://images.unsplash.com/photo-1520975891070-8c9c5a7b1f1f?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=ijkl" }
+    ];
+
+    const gallery = document.getElementById('gallery');
+    const emptyState = document.getElementById('emptyState');
+    const searchInput = document.getElementById('search');
+    const modal = document.getElementById('modal');
+    const modalContent = document.getElementById('modalContent');
+    const modalMeta = document.getElementById('modalMeta');
+
+    // Render inicial
+    function renderGrid(items){
+      gallery.innerHTML = '';
+      if(!items || items.length === 0){
+        emptyState.style.display = 'block';
+        return;
+      }
+      emptyState.style.display = 'none';
+      for(const d of items){
+        const card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = `
+          <img class="thumb" src="${d.src}" alt="${escapeHtml(d.title)}" loading="lazy" />
+          <div class="meta">
+            <div>
+              <div class="title">${escapeHtml(d.title)}</div>
+              <small>${d.tags.join(', ')}</small>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:8px; align-items:flex-end">
+              <button class="btn" onclick="openModal('${d.id}')">Ver</button>
+              <small style="color:var(--muted); font-size:12px">ID: ${d.id.slice(0,6)}</small>
+            </div>
+          </div>
+        `;
+        gallery.appendChild(card);
+      }
+    }
+
+    // Filtrado en tiempo real por búsqueda y filtros
+    function applyFilters(){
+      const q = searchInput.value.trim().toLowerCase();
+      const activeFilter = document.querySelector('.chip.active')?.dataset.filter || 'all';
+      const results = diseños.filter(d => {
+        const inFilter = (activeFilter === 'all') || d.tags.includes(activeFilter);
+        const inQuery = q === '' || d.title.toLowerCase().includes(q) || d.tags.join(' ').toLowerCase().includes(q);
+        return inFilter && inQuery;
+      });
+      renderGrid(results);
+    }
+
+    // Evento búsqueda
+    searchInput.addEventListener('input', debounce(applyFilters, 180));
+
+    // Chips de filtro
+    document.getElementById('filters').addEventListener('click', e => {
+      const chip = e.target.closest('.chip');
+      if(!chip) return;
+      document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+      chip.classList.add('active');
+      applyFilters();
+    });
+
+    // Abrir modal con imagen ampliada
+    function openModal(id){
+      const item = diseños.find(x=>x.id===id);
+      if(!item) return;
+      modalContent.innerHTML = `<img src="${item.src}" alt="${escapeHtml(item.title)}" />`;
+      modalMeta.textContent = `${item.title} • ${item.tags.join(', ')}`;
+      modal.classList.add('show');
+      modal.setAttribute('aria-hidden','false');
+    }
+    function closeModal(){
+      modal.classList.remove('show');
+      modal.setAttribute('aria-hidden','true');
+    }
+    modal.addEventListener('click', (e)=> { if(e.target === modal) closeModal(); });
+
+    // Subir archivos (dos inputs)
+    const fileInput = document.getElementById('fileInput');
+    const fileInput2 = document.getElementById('fileInput2');
+
+    [fileInput, fileInput2].forEach(inp=>{
+      inp?.addEventListener('change', async (ev) => {
+        const file = ev.target.files?.[0];
+        if(!file) return;
+        // crear URL local para preview
+        const src = URL.createObjectURL(file);
+        const title = file.name.replace(/\.[^/.]+$/, "");
+        const tags = prompt("Ingresa etiquetas separadas por comas (ej: logos, color, vintage):", "sin-etiqueta") || "sin-etiqueta";
+        const tagsArr = tags.split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);
+        const nuevo = { id: cryptoRandomId(), title, tags: tagsArr, src };
+        diseños.unshift(nuevo);
+        applyFilters();
+        // liberar objeto después de 30s para no agotar memoria (si no se subió al servidor)
+        setTimeout(()=> URL.revokeObjectURL(src), 30000);
+      });
+    });
+
+    // Helpers
+    function escapeHtml(str){ return String(str).replace(/[&<>"']/g, function(m){ return ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]); }); }
+    function cryptoRandomId(){ return Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4); }
+    function debounce(fn, wait){ let t; return (...a)=>{ clearTimeout(t); t = setTimeout(()=>fn(...a), wait); }; }
+    function focusSearch(){ searchInput.focus(); }
+
+    // Iniciar
+    renderGrid(diseños);
+    // marcar 'Todos'
+    document.querySelector('.chip[data-filter="all"]').classList.add('active');
+
+    // Mejoras sugeridas (comentado):
+    // - Conectar upload a un endpoint para guardar archivos en servidor / CDN.
+    // - Permitir editar título/etiquetas en cada tarjeta.
+    // - Agregar paginación o lazy-loading si hay muchísimos items.
+  </script>
+</body>
+</html>
